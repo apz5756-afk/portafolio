@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Zapata — Product &amp; Support Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     EDIT GUIDE — read this first
+     ----------------------------------------------------------------
+     1) COLORS & FONTS  -> change the values inside :root below.
+     2) YOUR NAME/ROLE  -> search for "EDIT: HERO" in the HTML body.
+     3) ABOUT TEXT       -> search for "EDIT: ABOUT".
+     4) EACH PROJECT      -> search for "EDIT: PROJECT 1" (2, 3, 4, 5...).
+        Each project block has: index number, title, org, dates,
+        tags, body paragraph, and an optional link/image.
+     5) CONTACT/FOOTER   -> search for "EDIT: CONTACT".
+     6) To add a NEW project, copy a whole <section class="case">...</section>
+        block and paste it before </main>, then update the side-index
+        list in the <nav class="index"> to match.
+     ============================================================ */
+
+  :root{
+    /* ---- COLOR TOKENS ---- */
+    --ink:        #1A1B26;   /* dark background */
+    --ink-soft:   #23242F;   /* slightly lighter dark, for alternating sections */
+    --paper:      #FAF8F3;   /* warm light background */
+    --paper-dim:  #F1EDE4;   /* card backgrounds on light */
+    --accent:     #C8623D;   /* burnt sienna — signature accent, use sparingly */
+    --accent-soft:#E0A084;   /* lighter accent for borders/hovers */
+    --sage:       #8A9A8E;   /* secondary tag color */
+    --graphite:   #4A4A52;   /* body text on light backgrounds */
+    --bone:       #D8D4C8;   /* muted text on dark backgrounds */
+    --line:       rgba(255,255,255,0.12);
+    --line-dark:  rgba(26,27,38,0.12);
+
+    /* ---- TYPE TOKENS ---- */
+    --display: "Fraunces", Georgia, serif;
+    --body:    "Inter", -apple-system, sans-serif;
+    --mono:    "JetBrains Mono", "Courier New", monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--graphite);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent); color:var(--paper); }
+
+  /* Reduced motion respect */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:2.5rem clamp(1.5rem, 5vw, 4rem);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-20%;
+    right:-10%;
+    width:60vw;
+    height:60vw;
+    max-width:700px;
+    max-height:700px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(200,98,61,0.18) 0%, transparent 70%);
+    pointer-events:none;
+  }
+
+  .hero-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--bone);
+    position:relative;
+    z-index:2;
+  }
+
+  .hero-top .dot{ color:var(--accent); margin:0 0.4em; }
+
+  .hero-main{
+    position:relative;
+    z-index:2;
+    margin-top:auto;
+    margin-bottom:auto;
+    padding:3rem 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:2rem;
+  }
+
+  .hero-copy{
+    flex:1;
+    min-width:0;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    margin-bottom:1.2rem;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:28px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2.6rem, 8vw, 6rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--accent-soft);
+  }
+
+  .hero-sub{
+    margin-top:1.8rem;
+    max-width:46ch;
+    font-size:clamp(1rem, 1.6vw, 1.2rem);
+    color:var(--bone);
+    font-weight:400;
+  }
+
+  .hero-bottom{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    border-top:1px solid var(--line);
+    padding-top:1.5rem;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:clamp(1.5rem, 4vw, 3.5rem);
+    flex-wrap:wrap;
+  }
+
+  .stat .num{
+    font-family:var(--display);
+    font-size:1.9rem;
+    color:var(--paper);
+    font-weight:500;
+  }
+
+  .stat .label{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--bone);
+    margin-top:0.2rem;
+  }
+
+  .scroll-cue{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--bone);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+  }
+
+  .scroll-cue svg{ animation: bob 2s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(5px);} }
+
+  .logo-stack{
+    flex-shrink:0;
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-start;
+    margin-top:0.2rem;
+  }
+
+  .logo-row{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:0.85rem;
+    margin-top:0;
+    opacity:0.95;
+    max-width:18rem;
+  }
+
+  .logo-pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:2.2rem;
+    padding:0.45rem 0.7rem;
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    overflow:hidden;
+  }
+
+  .bcp-logo-pill,
+  .nyu-logo-pill,
+  .un-logo-pill{
+    background:#ffffff;
+  }
+
+  .yape-logo-pill{
+    background:#ffffff;
+  }
+
+  .logo-img{
+    display:block;
+    height:72px;
+    width:auto;
+    max-width:224px;
+    object-fit:contain;
+    object-position:center;
+    filter:brightness(1.05);
+  }
+
+  /* ============================================================
+     LAYOUT: index nav + main
+     ============================================================ */
+  .layout{
+    display:flex;
+    background:var(--paper);
+  }
+
+  .index{
+    width:240px;
+    flex-shrink:0;
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    padding:3rem 1.8rem;
+    border-right:1px solid var(--line-dark);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .index-title{
+    font-family:var(--mono);
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--sage);
+    margin-bottom:1.6rem;
+  }
+
+  .index ol{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+
+  .index li a{
+    display:flex;
+    gap:0.7rem;
+    align-items:baseline;
+    font-size:0.92rem;
+    color:var(--graphite);
+    opacity:0.55;
+    transition:opacity 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+    padding-left:0;
+  }
+
+  .index li a .n{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+  }
+
+  .index li a:hover,
+  .index li a.active{
+    opacity:1;
+    padding-left:0.3rem;
+  }
+
+  .index li a.active{ font-weight:600; color:var(--ink); }
+
+  main{ flex:1; min-width:0; }
+
+  /* ============================================================
+     CASE STUDY SECTIONS (alternating full-width spreads)
+     ============================================================ */
+  .case{
+    padding:clamp(3.5rem, 8vw, 6.5rem) clamp(1.8rem, 6vw, 5rem);
+    border-bottom:1px solid var(--line-dark);
+    position:relative;
+  }
+
+  .case.dark{
+    background:var(--ink);
+    color:var(--bone);
+    border-bottom-color:var(--line);
+  }
+
+  .case-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:2rem;
+    margin-bottom:2.2rem;
+    flex-wrap:wrap;
+  }
+
+  .case-index{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--accent);
+    letter-spacing:0.04em;
+  }
+
+  .case-meta{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--sage);
+    text-align:right;
+  }
+
+  .case.dark .case-meta{ color:var(--accent-soft); }
+
+  .case h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.7rem, 3.4vw, 2.6rem);
+    line-height:1.12;
+    max-width:22ch;
+    margin-bottom:0.4rem;
+  }
+
+  .case .org{
+    font-family:var(--mono);
+    font-size:0.82rem;
+    color:var(--accent);
+    margin-bottom:1.8rem;
+    display:inline-block;
+  }
+
+  .case-body{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:clamp(2rem, 5vw, 4rem);
+    align-items:start;
+  }
+
+  .case p{
+    font-size:1rem;
+    line-height:1.75;
+    max-width:52ch;
+  }
+
+  .case.dark p{ color:var(--bone); }
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+    margin-top:1.6rem;
+  }
+
+  .tag{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    padding:0.35rem 0.7rem;
+    border:1px solid var(--line-dark);
+    border-radius:2px;
+    color:var(--graphite);
+  }
+
+  .case.dark .tag{ border-color:var(--line); color:var(--bone); }
+
+  .impact-panel{
+    background:var(--paper-dim);
+    border-left:3px solid var(--accent);
+    padding:1.8rem;
+  }
+
+  .case.dark .impact-panel{
+    background:rgba(255,255,255,0.04);
+  }
+
+  .impact-panel .label{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--accent);
+    margin-bottom:1rem;
+  }
+
+  .impact-row{
+    display:flex;
+    align-items:baseline;
+    gap:0.8rem;
+    margin-bottom:0.9rem;
+  }
+
+  .impact-row:last-child{ margin-bottom:0; }
+
+  .impact-row .big{
+    font-family:var(--display);
+    font-size:1.6rem;
+    font-weight:600;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+
+  .case.dark .impact-row .big{ color:var(--paper); }
+
+  .impact-row .desc{
+    font-size:0.88rem;
+    color:var(--graphite);
+  }
+
+  .case.dark .impact-row .desc{ color:var(--bone); }
+
+  .case-links{
+    margin-top:1.6rem;
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+  }
+
+  .case-links a{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--accent);
+    border-bottom:1px solid var(--accent-soft);
+    padding-bottom:2px;
+    transition:opacity 0.2s ease;
+  }
+
+  .case-links a:hover{ opacity:0.7; }
+
+  @media (max-width: 900px){
+    .case-body{ grid-template-columns:1fr; }
+  }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about{
+    padding:clamp(3.5rem, 8vw, 6.5rem) clamp(1.8rem, 6vw, 5rem);
+    background:var(--paper-dim);
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:3rem;
+  }
+
+  .about .eyebrow{ color:var(--accent); }
+  .about .eyebrow::before{ background:var(--accent); }
+
+  .about h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.8rem, 3.5vw, 2.4rem);
+    color:var(--ink);
+  }
+
+  .about-text p{
+    margin-bottom:1.1rem;
+    max-width:60ch;
+  }
+
+  .about-text p:last-child{ margin-bottom:0; }
+
+  @media (max-width: 800px){
+    .about{ grid-template-columns:1fr; }
+  }
+
+  /* ============================================================
+     CONTACT / FOOTER
+     ============================================================ */
+  .contact{
+    background:var(--ink);
+    color:var(--paper);
+    padding:clamp(3.5rem, 8vw, 6.5rem) clamp(1.8rem, 6vw, 5rem);
+    text-align:center;
+  }
+
+  .contact .eyebrow{ justify-content:center; color:var(--accent-soft); }
+  .contact .eyebrow::before{ background:var(--accent); }
+
+  .contact h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(2.2rem, 6vw, 3.6rem);
+    max-width:18ch;
+    margin:0 auto 1.6rem;
+  }
+
+  .contact h2 em{ font-style:italic; font-weight:300; color:var(--accent-soft); }
+
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:2rem;
+    flex-wrap:wrap;
+    margin-top:2rem;
+    font-family:var(--mono);
+    font-size:0.9rem;
+  }
+
+  .contact-links a{
+    border-bottom:1px solid transparent;
+    padding-bottom:4px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .contact-links a:hover{ border-color:var(--accent); color:var(--accent-soft); }
+
+  footer{
+    text-align:center;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--sage);
+    padding:1.8rem;
+    background:var(--ink);
+    border-top:1px solid var(--line);
+  }
+
+  /* Mobile index handling */
+  @media (max-width: 880px){
+    .index{ display:none; }
+  }
+
+  @media (max-width: 700px){
+    .hero{
+      min-height:auto;
+      padding:1.5rem 1.2rem 2rem;
+      gap:1.2rem;
+    }
+
+    .hero-top{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0.35rem;
+      font-size:0.72rem;
+    }
+
+    .hero-main{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:1.2rem;
+      padding:1rem 0 0;
+    }
+
+    .hero-copy{ width:100%; }
+
+    .hero h1{
+      font-size:clamp(2rem, 8vw, 3rem);
+      max-width:none;
+    }
+
+    .hero-sub{
+      margin-top:1rem;
+      font-size:0.95rem;
+      max-width:none;
+    }
+
+    .logo-stack{
+      width:100%;
+      justify-content:flex-start;
+      margin-top:0.25rem;
+    }
+
+    .logo-row{
+      display:flex;
+      flex-wrap:nowrap;
+      align-items:center;
+      gap:0.5rem;
+      width:100%;
+      max-width:none;
+      overflow-x:auto;
+      padding-bottom:0.2rem;
+    }
+
+    .logo-pill{
+      flex:0 0 auto;
+      width:40px;
+      height:40px;
+      padding:0.2rem;
+      border-radius:0.45rem;
+    }
+
+    .logo-img{
+      height:100%;
+      width:100%;
+      max-width:100%;
+      object-fit:cover;
+    }
+
+    .nyu-logo,
+    .yape-logo,
+    .bcp-logo{
+      width:100%;
+      height:100%;
+    }
+
+    .salesforce-logo-pill{
+      width:70px;
+      height:40px;
+      padding:0.2rem 0.3rem;
+      border-radius:0.45rem;
+    }
+
+    .salesforce-logo{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      object-position:center;
+    }
+  }
+
+  /* Keyboard focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HERO — EDIT: HERO
+     Change name, role line, summary sentence, and the 3 stats.
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-top">
+    <span>PORTFOLIO <span class="dot">·</span> 2026</span>
+    <span>New York City <span class="dot">·</span> Open to new roles</span>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-copy">
+      <div class="eyebrow">Product Management • AI Workflows • Fintech • Analytics</div>
+      <h1>Ana Zapata: I solve complex product problems at scale.</h1>
+      <p class="hero-sub" style="margin-top:0.8rem; font-size:0.95rem; color:var(--accent-soft);">
+        
+      </p>
+      <p class="hero-sub" style="margin-top:0.5rem; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--bone);">
+        
+      </p>
+      <p class="hero-sub">
+        From AI-powered support journeys for 18M+ users to mission-critical banking workflows that power digital lending.
+      </p>
+    </div>
+
+    <div class="logo-stack" aria-label="Organizations worked with">
+      <div class="logo-row">
+        <span class="logo-pill nyu-logo-pill"><img class="logo-img nyu-logo" src="NYU-Logo.jpg" alt="NYU logo"></span>
+        <span class="logo-pill yape-logo-pill"><img class="logo-img yape-logo" src="Logo-yape-cerberus.webp" alt="Yape logo"></span>
+        <span class="logo-pill bcp-logo-pill"><img class="logo-img bcp-logo" src="bcp-logo-png_seeklogo-328742.png" alt="BCP logo"></span>
+        <span class="logo-pill un-logo-pill"><img class="logo-img" src="un-logo-en-united-nations-emblem-in-english-official-global-icon-design-free-vector.jpg" alt="United Nations logo"></span>
+        <span class="logo-pill salesforce-logo-pill" style="grid-column: 2;"><img class="logo-img salesforce-logo" src="Salesforce.com_logo.svg.webp" alt="Salesforce logo"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="num">18M+</div>
+        <div class="label">Users served</div>
+      </div>
+      <div class="stat">
+        <div class="num">88%</div>
+        <div class="label">Self-resolved tickets</div>
+      </div>
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="label">Years, 2 industries</div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      Scroll to explore
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+  <!-- ============================================================
+       SIDE INDEX NAV — keep labels in sync with section ids below.
+       ============================================================ -->
+  <nav class="index" aria-label="Project index">
+    <div class="index-title">Index</div>
+    <ol>
+      <li><a href="#project-1" class="idx-link"><span class="n">01</span> Account Deactivation Automation</a></li>
+      <li><a href="#project-2" class="idx-link"><span class="n">02</span> AI Help Center Transformation</a></li>
+      <li><a href="#project-3" class="idx-link"><span class="n">03</span> Loan Simulator</a></li>
+      <li><a href="#project-4" class="idx-link"><span class="n">04</span> Salesforce Loan Flow</a></li>
+      <li><a href="#project-5" class="idx-link"><span class="n">05</span> Sales KPI Platform</a></li>
+      <li><a href="#project-6" class="idx-link"><span class="n">06</span> UN AI Safety Lab</a></li>
+      <li><a href="#project-7" class="idx-link"><span class="n">07</span> Hot Leads Automation</a></li>
+      <li><a href="#about" class="idx-link"><span class="n">·</span> About</a></li>
+      <li><a href="#contact" class="idx-link"><span class="n">·</span> Contact</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="case dark" id="project-1">
+      <div class="case-head">
+        <span class="case-index">01 / 07</span>
+        <span class="case-meta">Jan 2024 – Feb 2025</span>
+      </div>
+      <h2>AI Help Center Transformation</h2>
+      <span class="org">Yape</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            At Yape, rapid growth to 18M+ users created increasing pressure on customer support,
+            leading to high volumes of repetitive queries, longer response times, and growing
+            operational costs.
+          </p>
+          <p>
+            As Product Manager, I led the transformation of Yape’s support experience into an
+            AI-powered self-service ecosystem across web, mobile, and chatbot channels. We redesigned
+            help content around user pain points, launched a mobile-first help center, and implemented
+            an AI chatbot to automate Tier-1 queries while escalating complex cases to human agents.
+          </p>
+          <div class="tags">
+            <span class="tag">Product Strategy</span>
+            <span class="tag">Self-Service</span>
+            <span class="tag">Chatbot</span>
+            <span class="tag">Segmentation</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Impact</div>
+          <div class="impact-row">
+            <span class="big">36%</span>
+            <span class="desc">reduction in support contacts</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">88%</span>
+            <span class="desc">resolution rate</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">20%</span>
+            <span class="desc">drop in abandonment rate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="project-2">
+      <div class="case-head">
+        <span class="case-index">02 / 07</span>
+        <span class="case-meta">Apr 2023 – Jun 2023</span>
+      </div>
+      <h2>Account Deactivation Automation</h2>
+      <span class="org">Yape</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            Account deactivation was a highly manual and bureaucratic process, especially during
+            emergencies like phone theft or device loss. I led the definition of a secure,
+            self-service workflow that allowed users to deactivate their account quickly without
+            depending on phone-based support.
+          </p>
+          <p>
+            The flow combined identity verification, automated checks, and API orchestration to
+            reduce operational load while protecting users during stressful moments.
+          </p>
+          <div class="tags">
+            <span class="tag">Automation</span>
+            <span class="tag">Workflow Design</span>
+            <span class="tag">API Orchestration</span>
+            <span class="tag">Identity Verification</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Impact</div>
+          <div class="impact-row">
+            <span class="big">79%</span>
+            <span class="desc">reduction in manual deactivation procedures</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">500+</span>
+            <span class="desc">accounts deactivated monthly through self-service</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">93%</span>
+            <span class="desc">NPS in a highly stressful user journey</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECT 3 — EDIT: PROJECT 3
+         ============================================================ -->
+    <section class="case dark" id="project-3">
+      <div class="case-head">
+        <span class="case-index">03 / 07</span>
+        <span class="case-meta">Jan 2024 – Mar 2024</span>
+      </div>
+      <h2>Loan Simulator</h2>
+      <span class="org">Yape</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            At Yape, users looking for loans had limited visibility into their eligibility before
+            entering the formal application flow. I led the product effort to create a self-service
+            loan simulator that let users check pre-approval status in real time and understand
+            how much they could borrow before committing to the full process.
+          </p>
+          <p>
+            The experience reduced uncertainty, lowered support dependency, and helped convert more
+            qualified users into the loan journey with a clearer, faster first step.
+          </p>
+          <div class="tags">
+            <span class="tag">Product Discovery</span>
+            <span class="tag">API Integration</span>
+            <span class="tag">Self-Service</span>
+            <span class="tag">Conversion Funnel</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Impact</div>
+          <div class="impact-row">
+            <span class="big">30%</span>
+            <span class="desc">conversion from simulator visits to qualified leads</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">15%</span>
+            <span class="desc">loan disbursement rate from simulator users</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">68%</span>
+            <span class="desc">reduction in loan-related support queries</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECT 4 — EDIT: PROJECT 4
+         ============================================================ -->
+    <section class="case dark" id="project-4">
+      <div class="case-head">
+        <span class="case-index">04 / 07</span>
+        <span class="case-meta">Aug 2021 – Apr 2022</span>
+      </div>
+      <h2>Salesforce Loan Flow</h2>
+      <span class="org">Banco de Crédito BCP</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            I led the design and implementation of the Salesforce loan disbursement
+            flow for Banca Afluente, BCP's high-income client segment. The project
+            streamlined the full credit disbursement cycle — from lead capture and
+            client profiling through approval tracking and loan delivery — directly
+            inside Salesforce.
+          </p>
+          <p>
+            I worked closely with product owners, backend developers, and Salesforce
+            admins to ensure seamless integration with internal systems while staying
+            compliant with banking regulations.
+          </p>
+          <div class="tags">
+            <span class="tag">Project Management</span>
+            <span class="tag">Business Strategy</span>
+            <span class="tag">Salesforce</span>
+            <span class="tag">Banking Compliance</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Result</div>
+          <div class="impact-row">
+            <span class="big">−40%</span>
+            <span class="desc">reduction in manual processing errors</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">−30%</span>
+            <span class="desc">cut in loan processing time</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">↑</span>
+            <span class="desc">team efficiency and client satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECT 5 — EDIT: PROJECT 5
+         ============================================================ -->
+    <section class="case" id="project-5">
+      <div class="case-head">
+        <span class="case-index">05 / 07</span>
+        <span class="case-meta">Sep 2020 – Jul 2021</span>
+      </div>
+      <h2>Sales KPI Platform</h2>
+      <span class="org">Banco de Crédito BCP</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            I built a website in Visual Studio that connected the sales KPI
+            spreadsheet — used to calculate variable compensation for Banca Afluente's
+            sales agents — to a SQL database for automated calculations, with results
+            displayed through live dashboards on the site.
+          </p>
+          <p>
+            This replaced a manual process that had previously run only quarterly,
+            giving the entire sales force centralized, always-current access to their
+            KPI data.
+          </p>
+          <div class="tags">
+            <span class="tag">Visual Studio</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Dashboards</span>
+            <span class="tag">Process Automation</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Result</div>
+          <div class="impact-row">
+            <span class="big">20+</span>
+            <span class="desc">KPIs automated, from quarterly to real-time</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">↑</span>
+            <span class="desc">sales agent satisfaction with information access</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case dark" id="project-6">
+      <div class="case-head">
+        <span class="case-index">06 / 07</span>
+        <span class="case-meta">2026</span>
+      </div>
+      <h2>UN AI Safety Lab</h2>
+      <span class="org">UN / Research Collaboration</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            This project focused on translating AI safety principles into practical product and
+            governance workflows. I contributed to a research-driven effort that connected policy,
+            user experience, and implementation considerations in a way that made responsible AI
+            more actionable for teams.
+          </p>
+          <p>
+            The work emphasized clarity, structured decision-making, and practical adoption in
+            emerging AI environments.
+          </p>
+          <div class="tags">
+            <span class="tag">AI Safety</span>
+            <span class="tag">Research</span>
+            <span class="tag">Product Strategy</span>
+            <span class="tag">Governance</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Focus</div>
+          <div class="impact-row">
+            <span class="big">⚙</span>
+            <span class="desc">practical AI safety workflows and decision support</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">🧭</span>
+            <span class="desc">cross-functional alignment on responsible AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case" id="project-7">
+      <div class="case-head">
+        <span class="case-index">07 / 07</span>
+        <span class="case-meta">2020 – 2021</span>
+      </div>
+      <h2>Hot Leads Automation</h2>
+      <span class="org">Banco de Crédito BCP</span>
+
+      <div class="case-body">
+        <div>
+          <p>
+            I designed and launched an alerting workflow that surfaced high-priority leads to the
+            right teams in near real time. The experience reduced delays, improved follow-up speed,
+            and helped sales and operations act on the most valuable opportunities sooner.
+          </p>
+          <p>
+            The solution combined simple automation rules, dashboard visibility, and cross-team
+            coordination to turn a fragmented process into a reliable operating rhythm.
+          </p>
+          <div class="tags">
+            <span class="tag">Automation</span>
+            <span class="tag">Sales Operations</span>
+            <span class="tag">Workflow Design</span>
+            <span class="tag">Dashboards</span>
+          </div>
+        </div>
+
+        <div class="impact-panel">
+          <div class="label">Result</div>
+          <div class="impact-row">
+            <span class="big">↑</span>
+            <span class="desc">faster response time for priority leads</span>
+          </div>
+          <div class="impact-row">
+            <span class="big">↓</span>
+            <span class="desc">missed follow-ups and manual handoffs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT — EDIT: ABOUT
+         ============================================================ -->
+    <section class="about" id="about">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>Product  <span style="color:var(--accent);">strategy</span> that solves real problems at scale. </h2>
+      </div>
+      <div class="about-text">
+        <p>
+          I’m a Product Manager with a strategy-first mindset. I identify high-impact opportunities,
+           define clear solutions, and align cross-functional teams to build products that deliver 
+           measurable value for both users and the business.
+        </p>
+        <p>
+          I specialize in transforming complex, manual processes into scalable digital solutions. 
+          Whether it’s an AI-powered chatbot, a self-service flow, an internal tool, or a KPI 
+          dashboard, my focus remains the same: solve the right problem, in the right way, 
+          for the right impact.
+        </p>
+        <p>
+          <!-- Add a sentence or two more about your background, education, or what you're looking for next -->
+          Currently exploring new opportunities in product management and customer experience strategy.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT — EDIT: CONTACT
+         Replace the placeholder links with your real email / LinkedIn.
+         ============================================================ -->
+    <section class="contact" id="contact">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's build the <em>next</em> product together.</h2>
+      <div class="contact-links">
+        <a href="mailto:apz5657@nyu.edu">apz5657@nyu.edu</a>
+        <a href="https://www.linkedin.com/in/ana-zapata-791623122/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 Ana Zapata — built with care, edited with confidence.
+</footer>
+
+<script>
+  // Highlight the active section in the side index as the user scrolls.
+  const links = document.querySelectorAll('.idx-link');
+  const sections = document.querySelectorAll('main section[id]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.idx-link[href="#${entry.target.id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
